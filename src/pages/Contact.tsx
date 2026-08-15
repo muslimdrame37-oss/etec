@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 
-// Les deux cartes d'information (téléphone / email) — données + map.
 const contactInfos = [
   {
     label: "Phone number",
@@ -20,7 +19,6 @@ const contactInfos = [
 const Contact = () => {
   return (
     <div className="mx-auto max-w-7xl px-6 py-10">
-      {/* ── En-tête ────────────────────────────────────────────────── */}
       <h1 className="font-heading text-6xl font-semibold">Contact us</h1>
       <p className="mt-6 max-w-xl text-muted-foreground">
         We're here to assist you with any inquiries, feedback, or assistance
@@ -29,9 +27,7 @@ const Contact = () => {
         help.
       </p>
 
-      {/* ── Grille : infos à gauche (1/3), formulaire à droite (2/3) ── */}
       <div className="mt-10 grid gap-5 lg:grid-cols-3">
-        {/* Colonne infos : les deux cartes empilées */}
         <div className="flex flex-col gap-5">
           {contactInfos.map((info) => (
             <div
@@ -47,7 +43,6 @@ const Contact = () => {
           ))}
         </div>
 
-        {/* Carte formulaire : occupe 2 colonnes sur 3 */}
         <div className="rounded-4xl bg-muted p-8 lg:col-span-2">
           <p className="font-medium">Drop us a message</p>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
@@ -55,8 +50,6 @@ const Contact = () => {
             is dedicated to addressing your inquiries.
           </p>
 
-          {/* Formulaire statique pour l'instant (pas de backend) —
-              il prendra vie au chapitre "formulaires contrôlés". */}
           <form className="mt-6 flex flex-col gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
               {/* aria-label : le nom accessible, puisque le design
@@ -89,7 +82,6 @@ const Contact = () => {
         </div>
       </div>
 
-      {/* ── Newsletter (composant partagé) ─────────────────────────── */}
       <Newsletter />
     </div>
   )

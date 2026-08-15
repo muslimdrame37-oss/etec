@@ -14,8 +14,6 @@ const ProductCard = ({ product }: Props) => {
         className="transition-transform duration-200 hover:scale-106"
       >
         <div className="relative">
-          {/* Badge "Featured" du template, seulement si le
-                        produit l'est — rendu conditionnel avec && */}
           {product.featured && (
             <span className="text-md absolute top-4 left-4 rounded-full border border-gray-500 bg-background px-3">
               Featured

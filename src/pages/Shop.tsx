@@ -26,15 +26,13 @@ const Shop = () => {
   // La recherche est un état local et éphémère → useState.
   const [search, setSearch] = useState("")
 
-  // Filtrage de la grille : par catégorie (comme avant).
   const filtered =
     category === "All products"
       ? products
       : products.filter((p) => p.category === category)
 
-  // Résultats de la recherche dans la modale : par nom.
-  // includes("") est toujours vrai → si la barre est vide, on n'affiche
-  // rien (on préfère ne rien montrer tant que l'utilisateur n'a pas tapé).
+  // includes("") est toujours vrai : on n'affiche donc rien tant que
+  // l'utilisateur n'a pas tapé, plutôt que la liste entière.
   const searchResults = search.trim()
     ? products.filter((p) =>
         p.name.toLowerCase().includes(search.toLowerCase())
@@ -65,8 +63,6 @@ const Shop = () => {
             ))}
           </div>
 
-          {/* La recherche s'ouvre en modale, comme les dialogs produit.
-              Le DialogTrigger = la loupe cliquable. */}
           <Dialog>
             <DialogTrigger
               aria-label="Search"
@@ -75,8 +71,6 @@ const Shop = () => {
               <Search />
             </DialogTrigger>
             <DialogContent>
-              {/* Champ contrôlé : value + onChange, la source de vérité
-                  est le state search. */}
               <Input
                 type="text"
                 placeholder="Type a product name..."
@@ -85,9 +79,6 @@ const Shop = () => {
                 autoFocus
               />
 
-              {/* Résultats en direct : chaque frappe re-filtre et re-rend.
-                  Un <Link> par résultat ferme la modale (navigation SPA)
-                  et mène à la page produit. */}
               <div className="flex max-h-72 flex-col gap-2 overflow-y-auto">
                 {searchResults.map((product) => (
                   <Link
@@ -107,7 +98,6 @@ const Shop = () => {
                   </Link>
                 ))}
 
-                {/* Message si on a tapé quelque chose sans résultat */}
                 {search.trim() && searchResults.length === 0 && (
                   <p className="py-4 text-center text-sm text-muted-foreground">
                     No product matches "{search}".

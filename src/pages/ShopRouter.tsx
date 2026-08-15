@@ -7,9 +7,8 @@ import Shop from "@/pages/Shop"
 // est considéré comme un slug produit.
 const shopCategories = ["headphones", "displays", "watches", "phones"]
 
-// L'AIGUILLEUR : /shop/phones et /shop/edisplay-xg ont la même forme,
-// le routeur ne peut pas les distinguer. Ce composant regarde le
-// segment et rend la bonne page — c'est nous qui levons l'ambiguïté.
+// /shop/phones et /shop/edisplay-xg ont la même forme : le routeur ne peut
+// pas les distinguer, c'est ce composant qui lève l'ambiguïté.
 const ShopRouter = () => {
   const { slug } = useParams()
 

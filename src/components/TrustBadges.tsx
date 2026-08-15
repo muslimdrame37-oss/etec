@@ -5,8 +5,6 @@ type Props = {
   className?: string
 }
 
-// Bande de réassurance (trust badges), réutilisée sur la page produit
-// et la page About. Les données viennent de ShippingInfo (data/products).
 const TrustBadges = ({ className }: Props) => {
   return (
     <div

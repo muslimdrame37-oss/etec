@@ -6,8 +6,6 @@ import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { products } from "@/data/products"
 
-// Les 3 articles du template (vignettes du CDN Framer). Le blog n'existe
-// pas encore chez nous : les cartes pointent vers /blog (404 en attendant).
 const articles = [
   {
     title: "The Future of Wearable Tech: Trends and Innovations to Watch",
@@ -34,7 +32,6 @@ const Home = () => {
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-10">
-      {/* ── Hero : texte à gauche, CTA à droite, PAS d'image ───────── */}
       <section>
         <h1 className="max-w-2xl font-heading text-5xl leading-tight font-semibold md:text-5xl">
           Elevate your lifestyle <br />
@@ -54,7 +51,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ── Produits featured, juste sous le hero ─────────────────── */}
       <section className="mt-16">
         <div className="grid gap-5 md:grid-cols-3">
           {featuredProducts.map((p) => (
@@ -63,7 +59,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ── Browse by categories : mosaïque asymétrique ───────────── */}
       <section className="mt-24">
         <h2 className="font-heading text-4xl font-semibold">
           Browse by categories
@@ -73,11 +68,7 @@ const Home = () => {
           needs and interests.
         </p>
 
-        {/* 2 colonnes : la carte "All products" occupe les 2 rangées
-            de gauche (lg:row-span-2), la droite empile Displays puis
-            le duo Headphones/Phones. */}
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          {/* All products — grande carte verticale */}
           <Link
             to="/shop"
             className="flex flex-col gap-6 rounded-4xl bg-muted transition-colors hover:bg-muted/70 lg:row-span-2"
@@ -104,7 +95,6 @@ const Home = () => {
             />
           </Link>
 
-          {/* Displays — carte large : texte à gauche, image à droite */}
           <div className="flex flex-col items-center gap-6 rounded-4xl bg-muted p-8 transition-colors hover:bg-muted/70 md:flex-row">
             <div className="flex flex-col gap-4">
               <h3 className="font-heading text-2xl font-medium">Displays</h3>
@@ -129,7 +119,6 @@ const Home = () => {
             />
           </div>
 
-          {/* Duo Headphones / Phones : image + étiquette pilule */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {[
               {
@@ -162,7 +151,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ── Our articles and news ──────────────────────────────────── */}
       <section className="mt-24">
         <div className="flex items-center justify-between">
           <h2 className="font-heading text-4xl font-semibold">
@@ -194,7 +182,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ── Newsletter (composant partagé) ─────────────────────────── */}
       <Newsletter />
     </div>
   )

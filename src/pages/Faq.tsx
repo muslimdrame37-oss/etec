@@ -10,8 +10,6 @@ import {
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-// FAQ organisée en sections — un tableau de sections contenant chacune
-// ses questions : le pattern données + map, à deux niveaux cette fois.
 const faqSections = [
   {
     heading: "Shopping Information",
@@ -79,14 +77,12 @@ const faqSections = [
 const FAQ = () => {
   return (
     <div className="mx-auto max-w-7xl px-6 py-10">
-      {/* ── En-tête ────────────────────────────────────────────────── */}
       <h1 className="font-heading text-6xl font-semibold">FAQ</h1>
       <p className="mt-6 max-w-md text-muted-foreground">
         Shop our curated selection of premium products, designed to elevate your
         everyday experiences
       </p>
 
-      {/* ── Deux colonnes : Need Help (fixe) | questions (scroll) ──── */}
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
         {/* Colonne gauche : sticky = elle reste visible pendant que la
             droite défile. self-start est obligatoire dans une grille,
@@ -145,7 +141,6 @@ const FAQ = () => {
         </div>
       </div>
 
-      {/* ── Newsletter (composant partagé) ─────────────────────────── */}
       <Newsletter />
     </div>
   )

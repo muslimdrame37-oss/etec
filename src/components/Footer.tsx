@@ -6,9 +6,6 @@ import {
   FaXTwitter,
 } from "react-icons/fa6"
 
-// Colonnes de liens, pilotées par les données — le pattern habituel.
-// FAQ et Blog n'existent pas encore : elles tomberont sur la 404 en
-// attendant qu'on crée les pages (elles sont sur la feuille de route).
 const linkColumns = [
   {
     heading: "Pages",
@@ -38,11 +35,9 @@ const socials = [
 
 const Footer = () => {
   return (
-    // <footer> : la balise sémantique dédiée — pas un simple <div>.
     <footer className="mx-auto max-w-7xl px-4 pb-6">
       <div className="rounded-4xl bg-gray-100 px-3 py-6 md:px-10">
         <div className="flex items-center justify-center">
-          {/* Colonne marque : logo, tagline, réseaux sociaux */}
           <div className="grid items-center gap-8 md:grid-cols-[2fr_1fr_2fr]">
             <div className="flex flex-col gap-4">
               <Link to="/" className="flex w-full justify-center lg:w-24">
@@ -54,9 +49,8 @@ const Footer = () => {
               </p>
               <div className="flex justify-center gap-2 lg:justify-normal">
                 {socials.map((social) => (
-                  // Liens EXTERNES → <a>, pas <Link> : on quitte la SPA.
-                  // target="_blank" + rel : nouvel onglet, sans fuite
-                  // d'informations vers le site cible (sécurité).
+                  // Liens externes → <a> et non <Link> : on quitte la SPA.
+                  // rel évite de fuiter le référent vers le site cible.
                   <a
                     key={social.label}
                     href={social.href}
@@ -71,7 +65,6 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* Colonnes de liens internes → <Link>, navigation SPA */}
             <div className="flex items-start justify-center gap-20">
               {linkColumns.map((column) => (
                 <nav
@@ -91,7 +84,6 @@ const Footer = () => {
                 </nav>
               ))}
             </div>
-            {/* Carte "We are here" du template */}
             <img
               src="https://framerusercontent.com/images/PUBoyXNPzyBAvmIqrRjBvVGFk.png"
               alt="Our location on a map"
@@ -100,10 +92,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      {/* Ligne du bas : copyright + liens légaux */}
       <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
         <p>
-          {/* Date dynamique : plus jamais un copyright périmé */}
           {new Date().getFullYear()} © etec — design by{" "}
           <a
             href={"https://www.xarala.co/dashboard/student/portfolio"}

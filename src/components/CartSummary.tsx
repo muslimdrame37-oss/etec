@@ -1,8 +1,6 @@
 import { formatPrice } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
-// Présentationnel lui aussi : le total arrive tout calculé par props.
-// La livraison est offerte au-dessus de FREE_SHIPPING_FROM.
 const FREE_SHIPPING_FROM = 500
 
 type Props = {

@@ -9,7 +9,6 @@ import {
 
 import { type Product } from "@/data/products"
 
-// Un article du panier : le produit complet + sa quantité.
 export type CartItem = {
   product: Product
   quantity: number
@@ -69,17 +68,13 @@ function cartReducer(items: CartItem[], action: CartAction): CartItem[] {
   }
 }
 
-// ─── LA PLOMBERIE (boilerplate, à lire une fois) ──────────────────
 type CartContextValue = {
   items: CartItem[]
   dispatch: Dispatch<CartAction>
 }
 
-// Le contexte : le "canal" dans lequel le Provider diffusera le panier.
 const CartContext = createContext<CartContextValue | null>(null)
 
-// Le Provider : comme BrowserRouter, il enveloppe l'app et rend
-// { items, dispatch } accessible à TOUT composant en dessous.
 export function CartProvider({ children }: { children: ReactNode }) {
   function chargerPanier() {
     const panier = localStorage.getItem("items")
@@ -88,8 +83,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
     return JSON.parse(panier)
   }
-  // useReducer : le cousin de useState pour les states à logique
-  // riche. [état, fonction-pour-envoyer-des-actions]
   const [items, dispatch] = useReducer(cartReducer, chargerPanier())
 
   useEffect(() => {
@@ -103,8 +96,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   )
 }
 
-// Le hook maison : chaque composant fera `const { items, dispatch } = useCart()`.
-// Le garde-fou jette une erreur claire si on l'utilise hors Provider.
+// Le garde-fou jette une erreur lisible si on appelle useCart hors du Provider.
 export function useCart() {
   const ctx = useContext(CartContext)
   if (!ctx) {

@@ -5,9 +5,6 @@ import { type Product } from "@/data/products"
 import { formatPrice } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
-// Composant PRÉSENTATIONNEL : il ne connaît ni le contexte, ni dispatch.
-// Il reçoit ce qu'il doit afficher et des fonctions à appeler au clic.
-// C'est le parent (la page Panier) qui décide ce que font ces fonctions.
 type Props = {
   product: Product
   quantity: number
@@ -25,7 +22,6 @@ const CartRow = ({
 }: Props) => {
   return (
     <li className="flex w-full flex-wrap items-center justify-center gap-6 border-b border-border/50 py-6 lg:flex-nowrap">
-      {/* Image + Nom + catégorie + prix unitaire */}
       <div className="flex w-full items-start lg:items-center">
         <Link
           to={`/shop/${product.slug}`}
@@ -57,7 +53,6 @@ const CartRow = ({
         </p>
       </div>
 
-      {/* Sélecteur de quantité + montant total + poubelle */}
       <div className="flex w-full items-center justify-between px-6">
         <div className="flex items-center gap-1 rounded-full border border-border/50 p-1">
           <Button

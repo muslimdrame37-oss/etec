@@ -5,8 +5,6 @@ import TrustBadges from "@/components/TrustBadges"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-// Les 3 valeurs de la marque (images du template) — données + map,
-// le pattern habituel.
 const values = [
   {
     title: "Exclusive Range",
@@ -31,7 +29,6 @@ const values = [
 const About = () => {
   return (
     <div className="mx-auto max-w-7xl px-6 py-10">
-      {/* ── Hero : titre 2 lignes + intro ──────────────────────────── */}
       <section>
         <h1 className="max-w-2xl font-heading text-5xl font-semibold leading-tight md:text-5xl">
           Accessible excellence: <br />
@@ -44,17 +41,14 @@ const About = () => {
         </p>
       </section>
 
-      {/* ── Grande image d'ambiance ────────────────────────────────── */}
       <img
         src="https://framerusercontent.com/images/kd4S5H00asijIiOte7mbOgIxBGA.jpg"
         alt="Premium tech products on a desk"
         className="mt-10 aspect-video w-full rounded-4xl object-cover"
       />
 
-      {/* ── Trust badges : composant partagé avec la page produit ──── */}
       <TrustBadges className="mt-10" />
 
-      {/* ── Les 3 valeurs ──────────────────────────────────────────── */}
       <section className="mt-20 grid gap-8 md:grid-cols-3">
         {values.map((value) => (
           <div key={value.title} className="flex flex-col gap-3">
@@ -71,7 +65,6 @@ const About = () => {
         ))}
       </section>
 
-      {/* ── Premium Tech Selection : image gauche, texte droite ────── */}
       <section className="mt-20 grid items-center gap-10 md:grid-cols-2">
         <img
           src="https://framerusercontent.com/images/vQAxeXQWUx7aC8ULw9roRgdzE.jpg"
@@ -95,7 +88,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* ── Timeless Tech Solutions : texte gauche, image droite ───── */}
       <section className="mt-20 grid items-center gap-10 md:grid-cols-2">
         {/* Sur mobile, l'image passe AU-DESSUS du texte grâce à order :
             l'ordre DOM (texte d'abord) sert le desktop, order-first
@@ -121,7 +113,6 @@ const About = () => {
         />
       </section>
 
-      {/* ── Newsletter (composant partagé) ─────────────────────────── */}
       <Newsletter />
     </div>
   )

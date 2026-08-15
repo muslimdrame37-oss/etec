@@ -2,9 +2,9 @@ import { Button } from "@/components/ui/button"
 
 
 type Props = {
-    category: string     // quoi afficher
-    isActive: boolean    // suis-je le filtre sélectionné ?
-    onSelect: () => void // que faire au clic (fourni par le parent)
+    category: string
+    isActive: boolean
+    onSelect: () => void
 }
 
 const CategoryButton = ({ category, isActive, onSelect }: Props) => {

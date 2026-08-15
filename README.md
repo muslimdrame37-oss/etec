@@ -2,6 +2,8 @@
 
 Site e-commerce de produits électroniques (casques, écrans, montres, téléphones), construit en React + TypeScript avec Vite.
 
+**Démo en ligne** : https://etec-iota.vercel.app/
+
 ## Stack
 
 - **React 19** + **TypeScript**

@@ -3,8 +3,6 @@ import { Link } from "react-router-dom"
 import Newsletter from "@/components/Newsletter"
 import { articles } from "@/data/articles"
 
-// La liste du blog — structurellement identique à Shop : des données,
-// un map, des cartes qui lient vers /blog/:slug.
 const Blog = () => {
   return (
     <div className="mx-auto max-w-7xl px-6 py-10">

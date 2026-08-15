@@ -34,14 +34,11 @@ import Newsletter from "@/components/Newsletter"
 import ProductGallery from "@/components/ProductGallery"
 
 const Product = () => {
-  // 1. L'URL est notre source de vérité : /shop/:slug → { slug: "..." }
   const { slug } = useParams()
   const product = products.find((p) => p.slug === slug)
 
   const { dispatch } = useCart()
 
-  // 3. Garde-fou : find() retourne undefined si aucun slug ne matche.
-  //    Les hooks restent TOUJOURS avant ce return — règle des hooks.
   if (!product) {
     return <NotFound />
   }
@@ -65,21 +62,18 @@ const Product = () => {
           </BreadcrumbItem>
           <DotIcon className="text-gray-300" />
           <BreadcrumbItem>
-            {/* La page courante : pas un lien, aria-current="page" */}
             <BreadcrumbPage>{product.name}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-        {/* ── Colonne gauche : la galerie ─────────────────────────── */}
         <ProductGallery
           key={product.slug}
           images={product.images}
           name={product.name}
         />
 
-        {/* ── Colonne droite : les infos ──────────────────────────── */}
         <div className="flex flex-col gap-6">
           <h1 className="font-heading text-4xl font-semibold">
             {product.name}
@@ -91,7 +85,6 @@ const Product = () => {
 
           <p className="text-3xl font-semibold">{formatPrice(product.price)}</p>
 
-          {/* Inerte pour l'instant — prendra vie à la mission panier. */}
           <Button
             size="lg"
             className="w-full"
@@ -144,13 +137,10 @@ const Product = () => {
         ))}
       </div>
 
-      {/* Features par catégorie : image lifestyle + 3 blocs */}
       <ProductFeatures category={product.category} />
 
-      {/* Témoignages clients, également par catégorie */}
       <Testimonials category={product.category} />
 
-      {/* ← ta mission : la section Related Products viendra ici */}
       <section className="mt-20">
         <h2 className="font-heading text-4xl font-semibold">
           Related Products

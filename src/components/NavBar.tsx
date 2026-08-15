@@ -24,7 +24,6 @@ const NavBar = () => {
           <img src="/etec-logo.png" alt="logo-etec" />
         </Link>
 
-        {/* Liens de navigation : NavLink sait si sa route est active */}
         <div className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
             <NavLink
